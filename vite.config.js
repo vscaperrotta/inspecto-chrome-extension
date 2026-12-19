@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import paths from './config/paths';
+import paths from './config/paths.js';
 
 const APP_DIR = paths.appSrc;
 
