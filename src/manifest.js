@@ -10,15 +10,18 @@ export async function getManifest() {
     version: pkg.version,
     description: pkg.description,
     action: {
-      default_icon: "icon.png"
+      default_icon: { 16: "icons/icon16.png", 32: "icons/icon32.png", 48: "icons/icon48.png", 128: "icons/icon128.png" },
+      default_popup: "src/popup/index.html"
     },
     icons: {
-      16: "icon.png",
-      48: "icon.png",
-      128: "icon.png"
+      16: "icons/icon16.png",
+      32: "icons/icon32.png",
+      48: "icons/icon48.png",
+      128: "icons/icon128.png"
     },
     permissions: [
       "activeTab",
+      "scripting",
     ],
     host_permissions: [
       "<all_urls>"

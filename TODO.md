@@ -1,15 +1,23 @@
-## Roadmap
+# TODO — Inspecto
 
-### High
-- [] DOM Grid: active DOM grid for every element in the DOM (with light color)
+Open items and ideas are proposals, not a committed release plan.
 
-### Medium
-- [] Copy code: copy code on click or by specific cta
+## High priority
 
-### Low
-- [] Open code in codepen
-- [] Guides: guidelines from border highlight to end of the page
-- [] Pin tooltip: pin tooltip when clicked
+- [ ] Explore a lightly colored DOM grid for page elements.
+- [ ] Resolve the remaining ESLint errors and keep `npm run lint` passing.
 
-### DONE
-- [x] Improve UI using React for content.js: convert content.js in react components
+## Medium priority
+
+- [ ] Explore copying inspected code by click or a dedicated action.
+- [ ] Manually verify the inspection overlay and scrolling on pages in Chrome and Edge.
+
+## Low priority
+
+- [ ] Explore opening inspected code in CodePen.
+- [ ] Explore guides extending from the highlighted element to the edges of the page.
+- [ ] Explore pinning the tooltip on click.
+
+## Done
+
+- [x] Convert the content interface to React components.

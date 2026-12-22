@@ -1,22 +1,23 @@
 <h3 align='center'>Inspecto - インスペクト</h3>
-<p align='center'>Chrome Extension</p>
-
-<br />
 <br />
 <div align='center'>
-   <img src='./assets/icon.png' width='64' />
+   <img src='./public/icons/icon128.png' width='48' />
 </div>
-<br />
-<br />
 <br />
 
 **Inspecto** is a Google Chrome extension designed to simplify CSS analysis on a webpage.
 
-![CSS Inspector Screenshot](assets/screenshot.png)
+![Inspecto in the browser](assets/02-popup.png)
+
+[Chrome Web Store images](assets/)
 
 ---
 
+Open the Inspecto toolbar popup to start or stop inspection for the current tab and choose whether to highlight elements with a border. Inspecto can initialize on an already-open page after the extension is installed or reloaded. Browser-internal pages and extension stores remain restricted; site access must be allowed for the page.
+
 ## Key Features
+
+- **Appearance**: The interface follows the system light or dark theme.
 
 - **DOM Inspection**: Allows you to examine CSS details of specific elements directly from the browser.
 

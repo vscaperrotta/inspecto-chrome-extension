@@ -21,6 +21,7 @@ export default defineConfig({
       input: {
         background: path.resolve(APP_DIR, 'background', 'index.js'),
         content: path.resolve(APP_DIR, 'content', 'index.jsx'),
+        popup: path.resolve(APP_DIR, 'popup', 'index.html'),
       },
       output: {
         entryFileNames: 'assets/[name].js',
