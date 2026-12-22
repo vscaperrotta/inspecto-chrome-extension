@@ -1,22 +1,16 @@
 # TODO — Inspecto
 
-Open items and ideas are proposals, not a committed release plan.
+## Active
 
-## High priority
-
-- [ ] Explore a lightly colored DOM grid for page elements.
+- [ ] Verify inspection and overlay positioning during page and nested scrolling in Chrome and Edge.
 - [ ] Resolve the remaining ESLint errors and keep `npm run lint` passing.
 
-## Medium priority
+## Future ideas
 
-- [ ] Explore copying inspected code by click or a dedicated action.
-- [ ] Manually verify the inspection overlay and scrolling on pages in Chrome and Edge.
+These are proposals, not committed work.
 
-## Low priority
-
-- [ ] Explore opening inspected code in CodePen.
-- [ ] Explore guides extending from the highlighted element to the edges of the page.
-- [ ] Explore pinning the tooltip on click.
+- Explore pinning the tooltip on click so its values can be read without keeping the pointer still.
+- Explore copying inspected information after deciding whether to copy the selector, displayed properties, or other code.
 
 ## Done
 
