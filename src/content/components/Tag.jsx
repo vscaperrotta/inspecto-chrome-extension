@@ -4,7 +4,7 @@ function Tag({
 }) {
   return (
     <div className="css-tag__container">
-      <p className="css-tag__text">
+      <p className="css-tag__text" title={`${tag}${classes}`}>
         <span className="css-tag__tag">
           {tag}
         </span>

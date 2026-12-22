@@ -8,17 +8,16 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">= 22.16.0"
+    "node": ">=24.24.0"
   },
-  "packageManager": "yarn@4.5.0",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "better-npm-run dev",
     "build": "better-npm-run build",
-    "build:prepare": "node scripts/prepare.js",
-    "build:web": "vite build",
+    "build:watch": "node scripts/watch-build.js",
+    "zip": "npm run build",
     "lint": "eslint .",
-    "preview": "better-npm-run preview",
-    "clear": "rimraf --glob dist"
+    "preview": "better-npm-run preview"
   },
   "betterScripts": {
     "dev": {
@@ -34,38 +33,41 @@
       }
     },
     "build": {
-      "command": "run-s clear build:web build:prepare",
+      "command": "vite build && node scripts/manifest.js && node scripts/zip.js",
       "env": {
         "NODE_ENV": "production"
       }
     }
   },
   "dependencies": {
-    "@types/chrome": "^0.0.299",
+    "@types/chrome": "^0.3.10",
     "better-npm-run": "^0.1.1",
-    "cross-env": "^7.0.3",
-    "fs-extra": "^11.3.0",
-    "npm-run-all": "^4.1.5",
-    "prop-types": "^15.8.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "cross-env": "^10.1.0",
+    "fs-extra": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-feather": "^2.0.10",
-    "rimraf": "^6.0.1",
-    "sass": "^1.83.4",
-    "terser": "^5.37.0",
-    "vite-plugin-static-copy": "^2.2.0",
+    "sass": "^1.109.0",
+    "terser": "^5.51.4",
+    "vite-plugin-static-copy": "^4.1.1",
     "webextension-polyfill": "^0.12.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.18.0",
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
-    "@vitejs/plugin-react": "^4.3.4",
-    "eslint": "^9.18.0",
-    "eslint-plugin-react": "^7.37.4",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.18",
-    "globals": "^15.14.0",
-    "vite": "^6.0.11"
+    "@eslint/js": "^9.39.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "archiver": "^8.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "readdir-glob": {
+      "minimatch": "^11.0.13"
+    }
   }
 }

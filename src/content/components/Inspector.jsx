@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { nullSafe, computeContentSize } from '@utils/globalMethods';
 import Border from './Border';
 import Clutter from './Clutter';
@@ -9,6 +9,8 @@ import Tooltip from './Tooltip';
 
 function Inspector() {
   const [active, setActive] = useState(false);
+  const [showBorder, setShowBorder] = useState(true);
+  const inspectionState = useRef({ active: false, showBorder: true });
 
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [hoveredElement, setHoveredElement] = useState(null);
@@ -17,8 +19,13 @@ function Inspector() {
 
   useEffect(() => {
     function handleMessage(message, sender, sendResponse) {
-      if (message.action === 'INIT') {
-        setActive((prevActive) => !prevActive);
+      if (message.action === 'INSPECTO_GET_STATE') {
+        sendResponse(inspectionState.current);
+      } else if (message.action === 'INSPECTO_SET_STATE') {
+        inspectionState.current = { ...inspectionState.current, ...message.value };
+        setActive(inspectionState.current.active);
+        setShowBorder(inspectionState.current.showBorder);
+        sendResponse(inspectionState.current);
       }
     }
 
@@ -35,10 +42,14 @@ function Inspector() {
       return;
     }
 
-    function handleMouseMove(e) {
-      setMousePos({ x: e.clientX, y: e.clientY });
+    let pointer = null;
+    let animationFrame = null;
 
-      const target = e.target;
+    function updateInspection() {
+      animationFrame = null;
+      if (!pointer) return;
+
+      const target = document.elementFromPoint(pointer.x, pointer.y);
       setHoveredElement(target);
 
       if (target && target.nodeType === 1) {
@@ -71,8 +82,8 @@ function Inspector() {
 
         const rect = target.getBoundingClientRect();
         setElementRect({
-          top: rect.top + window.scrollY,
-          left: rect.left + window.scrollX,
+          top: rect.top,
+          left: rect.left,
           width: rect.width,
           height: rect.height,
         });
@@ -81,9 +92,33 @@ function Inspector() {
       }
     }
 
+    function scheduleUpdate() {
+      if (pointer && animationFrame === null) {
+        animationFrame = requestAnimationFrame(updateInspection);
+      }
+    }
+
+    function handleMouseMove(e) {
+      pointer = { x: e.clientX, y: e.clientY };
+      setMousePos(pointer);
+      scheduleUpdate();
+    }
+
+    function handleMouseLeave() {
+      pointer = null;
+      setHoveredElement(null);
+    }
+
     document.addEventListener('mousemove', handleMouseMove, true);
+    document.addEventListener('scroll', scheduleUpdate, true);
+    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('resize', scheduleUpdate);
     return () => {
       document.removeEventListener('mousemove', handleMouseMove, true);
+      document.removeEventListener('scroll', scheduleUpdate, true);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (animationFrame !== null) cancelAnimationFrame(animationFrame);
     };
   }, [active]);
 
@@ -93,7 +128,7 @@ function Inspector() {
 
   return (
     <>
-      {elementRect && <Border elementRect={elementRect} />}
+      {showBorder && elementRect && <Border elementRect={elementRect} />}
 
       <Tooltip
         mousePos={{

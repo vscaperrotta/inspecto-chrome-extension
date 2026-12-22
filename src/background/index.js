@@ -1,17 +1,1 @@
-import Browser from 'webextension-polyfill';
-
-let isExtensionEnabled = false;
-
-Browser.action.onClicked.addListener(async (tab) => {
-  isExtensionEnabled = !isExtensionEnabled;
-
-  if (tab.id) {
-    Browser.tabs.sendMessage(tab.id, {
-      action: "INIT",
-      value: isExtensionEnabled,
-    });
-  }
-
-  const iconPath = isExtensionEnabled ? "../icon-enabled.png" : "../icon.png";
-  Browser.action.setIcon({ path: iconPath });
-});
+// The popup communicates directly with the content script in the active tab.

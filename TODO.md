@@ -1,15 +1,17 @@
-## Roadmap
+# TODO — Inspecto
 
-### High
-- [] DOM Grid: active DOM grid for every element in the DOM (with light color)
+## Active
 
-### Medium
-- [] Copy code: copy code on click or by specific cta
+- [ ] Verify inspection and overlay positioning during page and nested scrolling in Chrome and Edge.
+- [ ] Resolve the remaining ESLint errors and keep `npm run lint` passing.
 
-### Low
-- [] Open code in codepen
-- [] Guides: guidelines from border highlight to end of the page
-- [] Pin tooltip: pin tooltip when clicked
+## Future ideas
 
-### DONE
-- [x] Improve UI using React for content.js: convert content.js in react components
+These are proposals, not committed work.
+
+- Explore pinning the tooltip on click so its values can be read without keeping the pointer still.
+- Explore copying inspected information after deciding whether to copy the selector, displayed properties, or other code.
+
+## Done
+
+- [x] Convert the content interface to React components.

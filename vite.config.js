@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import paths from './config/paths';
+import paths from './config/paths.js';
 
 const APP_DIR = paths.appSrc;
 
@@ -21,6 +21,7 @@ export default defineConfig({
       input: {
         background: path.resolve(APP_DIR, 'background', 'index.js'),
         content: path.resolve(APP_DIR, 'content', 'index.jsx'),
+        popup: path.resolve(APP_DIR, 'popup', 'index.html'),
       },
       output: {
         entryFileNames: 'assets/[name].js',

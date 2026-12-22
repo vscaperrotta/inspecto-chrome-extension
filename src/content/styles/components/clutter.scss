@@ -139,3 +139,9 @@
     top: .15rem;
   }
 }
+.css-clutter__margin > .css-clutter__margin-value, .css-clutter__margin > .css-clutter__label { color: #fff; }
+.css-clutter__padding > .css-clutter__padding-value, .css-clutter__padding > .css-clutter__label { color: #fff; }
+.css-clutter__size .css-clutter__size-value { color: #102b33; }
+@media (prefers-color-scheme: dark) {
+  .css-clutter__padding > .css-clutter__padding-value, .css-clutter__padding > .css-clutter__label { color: #102b33; }
+}
